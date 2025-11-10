@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Risk Prediction System 🏔️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #1e3a8a, #3b82f6); min-height: 100vh; }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; color: white; margin-bottom: 30px; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .header p { font-size: 1.2em; opacity: 0.9; }
+        .card { background: white; border-radius: 15px; padding: 30px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #374151; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #3b82f6; }
+        .btn { padding: 15px 30px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 10px; }
+        .btn-primary { background: #059669; color: white; }
+        .btn-secondary { background: #3b82f6; color: white; }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        .results { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        .result-card { text-align: center; padding: 20px; border-radius: 10px; background: #f9fafb; }
+        .result-icon { font-size: 3em; margin-bottom: 10px; }
+        .result-title { font-size: 1.2em; font-weight: bold; margin-bottom: 10px; }
+        .result-value { font-size: 1.5em; font-weight: bold; }
+        .high-risk { color: #dc2626; }
+        .low-risk { color: #059669; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌊 Risk Prediction System 🏔️</h1>
+            <p>Advanced AI-Powered Flood & Landslide Risk Assessment</p>
+        </div>
+
+        <div class="card">
+            <h2>📊 Environmental Parameters</h2>
+            <form id="riskForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>🌧️ Rainfall (mm)</label>
+                        <input type="number" id="rainfall" min="50" max="500" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🌡️ Temperature (°C)</label>
+                        <input type="number" id="temperature" min="10" max="40" required>
+                    </div>
+                    <div class="form-group">
+                        <label>💧 Humidity (%)</label>
+                        <input type="number" id="humidity" min="30" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🌱 Soil Moisture (0-1)</label>
+                        <input type="number" id="soilMoisture" min="0.1" max="1" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>⛰️ Slope (degrees)</label>
+                        <input type="number" id="slope" min="0" max="60" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🏔️ Elevation (m)</label>
+                        <input type="number" id="elevation" min="50" max="3000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🏞️ Distance to River (km)</label>
+                        <input type="number" id="riverDistance" min="0.1" max="50" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🌿 Vegetation Index (0-1)</label>
+                        <input type="number" id="vegetation" min="0" max="1" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🏘️ Population Density</label>
+                        <input type="number" id="population" min="50" max="10000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🌊 Previous Floods</label>
+                        <input type="number" id="floods" min="0" max="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🏔️ Previous Landslides</label>
+                        <input type="number" id="landslides" min="0" max="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🏔️ Soil Type</label>
+                        <select id="soilType" required>
+                            <option value="">Select...</option>
+                            <option value="Clay">Clay</option>
+                            <option value="Sandy">Sandy</option>
+                            <option value="Loamy">Loamy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>🌍 Land Use</label>
+                        <select id="landUse" required>
+                            <option value="">Select...</option>
+                            <option value="Urban">Urban</option>
+                            <option value="Agriculture">Agriculture</option>
+                            <option value="Forest">Forest</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button type="button" class="btn btn-secondary" onclick="loadSampleData()">📝 Load Sample Data</button>
+                    <button type="button" class="btn btn-primary" onclick="predictRisk()">🔮 PREDICT RISK</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card" id="resultsCard" style="display: none;">
+            <h2>📊 Risk Assessment Results</h2>
+            <div class="results">
+                <div class="result-card">
+                    <div class="result-icon">🌊</div>
+                    <div class="result-title">FLOOD RISK</div>
+                    <div class="result-value" id="floodResult">-</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">🏔️</div>
+                    <div class="result-title">LANDSLIDE RISK</div>
+                    <div class="result-value" id="landslideResult">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function loadSampleData() {
+            document.getElementById('rainfall').value = 400;
+            document.getElementById('temperature').value = 28;
+            document.getElementById('humidity').value = 85;
+            document.getElementById('soilMoisture').value = 0.9;
+            document.getElementById('slope').value = 35;
+            document.getElementById('elevation').value = 500;
+            document.getElementById('riverDistance').value = 2.0;
+            document.getElementById('vegetation').value = 0.5;
+            document.getElementById('population').value = 2000;
+            document.getElementById('floods').value = 2;
+            document.getElementById('landslides').value = 2;
+            document.getElementById('soilType').value = 'Clay';
+            document.getElementById('landUse').value = 'Urban';
+            alert('✅ Sample data loaded successfully!');
+        }
+
+        function predictRisk() {
+            // Get form values
+            const rainfall = parseFloat(document.getElementById('rainfall').value);
+            const temperature = parseFloat(document.getElementById('temperature').value);
+            const humidity = parseFloat(document.getElementById('humidity').value);
+            const soilMoisture = parseFloat(document.getElementById('soilMoisture').value);
+            const slope = parseFloat(document.getElementById('slope').value);
+            const elevation = parseFloat(document.getElementById('elevation').value);
+            const riverDistance = parseFloat(document.getElementById('riverDistance').value);
+            const vegetation = parseFloat(document.getElementById('vegetation').value);
+            const population = parseFloat(document.getElementById('population').value);
+            const floods = parseInt(document.getElementById('floods').value);
+            const landslides = parseInt(document.getElementById('landslides').value);
+            const soilType = document.getElementById('soilType').value;
+            const landUse = document.getElementById('landUse').value;
+
+            // Simple rule-based prediction (replace with actual ML model)
+            const floodRisk = (rainfall > 300 && riverDistance < 5 && soilMoisture > 0.7) ? 1 : 0;
+            const landslideRisk = (slope > 30 && rainfall > 250 && landslides > 1) ? 1 : 0;
+
+            // Display results
+            const floodText = floodRisk ? '🚨 HIGH RISK' : '✅ LOW RISK';
+            const landslideText = landslideRisk ? '🚨 HIGH RISK' : '✅ LOW RISK';
+            
+            document.getElementById('floodResult').textContent = floodText;
+            document.getElementById('landslideResult').textContent = landslideText;
+            
+            document.getElementById('floodResult').className = floodRisk ? 'result-value high-risk' : 'result-value low-risk';
+            document.getElementById('landslideResult').className = landslideRisk ? 'result-value high-risk' : 'result-value low-risk';
+            
+            document.getElementById('resultsCard').style.display = 'block';
+            
+            alert(`✅ Prediction Complete!\n\n🌊 Flood: ${floodText}\n🏔️ Landslide: ${landslideText}`);
+        }
+    </script>
+</body>
+</html>

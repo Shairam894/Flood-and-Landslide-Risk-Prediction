@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Risk Prediction System 🏔️</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌊 Risk Prediction System 🏔️</h1>
+            <p>Advanced AI-Powered Flood & Landslide Risk Assessment</p>
+        </header>
+
+        <div class="card">
+            <h2>📊 Environmental Parameters</h2>
+            <form id="riskForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>🌧️ Rainfall (mm)</label>
+                        <input type="number" id="rainfall" min="50" max="500" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🌡️ Temperature (°C)</label>
+                        <input type="number" id="temperature" min="10" max="40" required>
+                    </div>
+                    <div class="form-group">
+                        <label>💧 Humidity (%)</label>
+                        <input type="number" id="humidity" min="30" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🌱 Soil Moisture (0-1)</label>
+                        <input type="number" id="soilMoisture" min="0.1" max="1" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>⛰️ Slope (degrees)</label>
+                        <input type="number" id="slope" min="0" max="60" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🏔️ Elevation (m)</label>
+                        <input type="number" id="elevation" min="50" max="3000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🏞️ Distance to River (km)</label>
+                        <input type="number" id="riverDistance" min="0.1" max="50" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🌿 Vegetation Index (0-1)</label>
+                        <input type="number" id="vegetation" min="0" max="1" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🏘️ Population Density</label>
+                        <input type="number" id="population" min="50" max="10000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🌊 Previous Floods</label>
+                        <input type="number" id="floods" min="0" max="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🏔️ Previous Landslides</label>
+                        <input type="number" id="landslides" min="0" max="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🏔️ Soil Type</label>
+                        <select id="soilType" required>
+                            <option value="">Select...</option>
+                            <option value="Clay">Clay</option>
+                            <option value="Sandy">Sandy</option>
+                            <option value="Loamy">Loamy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>🌍 Land Use</label>
+                        <select id="landUse" required>
+                            <option value="">Select...</option>
+                            <option value="Urban">Urban</option>
+                            <option value="Agriculture">Agriculture</option>
+                            <option value="Forest">Forest</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="loadSampleData()">📝 Load Sample Data</button>
+                    <button type="button" class="btn btn-primary" onclick="predictRisk()">🔮 PREDICT RISK</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card results-card" id="resultsCard">
+            <h2>📊 Risk Assessment Results</h2>
+            <div class="results">
+                <div class="result-card">
+                    <div class="result-icon">🌊</div>
+                    <div class="result-title">FLOOD RISK</div>
+                    <div class="result-value" id="floodResult">-</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">🏔️</div>
+                    <div class="result-title">LANDSLIDE RISK</div>
+                    <div class="result-value" id="landslideResult">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

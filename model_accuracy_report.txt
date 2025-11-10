@@ -1,0 +1,51 @@
+FLOOD & LANDSLIDE RISK PREDICTION - MODEL ACCURACY REPORT
+======================================================================
+
+FLOOD RISK MODEL RESULTS:
+--------------------------------------------------
+
+Random Forest:
+  Accuracy: 0.9987
+  AUC Score: 1.0000
+  Cross-validation: 0.9991 (+/- 0.0025)
+
+Logistic Regression:
+  Accuracy: 0.9848
+  AUC Score: 0.9943
+  Cross-validation: 0.9823 (+/- 0.0090)
+
+SVM:
+  Accuracy: 0.9987
+  AUC Score: 1.0000
+  Cross-validation: 0.9972 (+/- 0.0031)
+
+LANDSLIDE RISK MODEL RESULTS:
+--------------------------------------------------
+
+Random Forest:
+  Accuracy: 1.0000
+  AUC Score: 1.0000
+  Cross-validation: 0.9989 (+/- 0.0030)
+
+Logistic Regression:
+  Accuracy: 0.8927
+  AUC Score: 0.9683
+  Cross-validation: 0.8908 (+/- 0.0240)
+
+SVM:
+  Accuracy: 0.9762
+  AUC Score: 0.9982
+  Cross-validation: 0.9679 (+/- 0.0055)
+
+BEST PERFORMING MODELS:
+--------------------------------------------------
+Flood Risk: Random Forest (Accuracy: 0.9987)
+Landslide Risk: Random Forest (Accuracy: 1.0000)
+
+MODEL COMPARISON:
+--------------------------------------------------
+Model                | Flood Acc | Landslide Acc | Avg Acc
+--------------------------------------------------
+Random Forest        | 0.9987    | 1.0000       | 0.9994
+Logistic Regression  | 0.9848    | 0.8927       | 0.9388
+SVM                  | 0.9987    | 0.9762       | 0.9874
